@@ -17,7 +17,7 @@ lately: agent harnesses, post-training, and helping agents remember things (poli
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contour-year-dark.svg">
-  <img src="assets/contour-year-light.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a topographic map: busy days rise into hills, quiet stretches stay flat, and rain falls on this week. Redrawn daily.">
+  <img src="assets/contour-year-light.svg" width="100%" alt="My GitHub contributions over the last 12 months, drawn as a topographic map: busy days rise into hills, quiet stretches stay flat, and an ASCII rain shower falls harder the busier my week has been. Redrawn daily.">
 </picture>
 
 <details>

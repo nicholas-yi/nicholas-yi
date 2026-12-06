@@ -12,8 +12,10 @@ profile README. It's regenerated every day by
 - **Spot height (▲):** the busiest day.
 - **Italic names:** public repositories, lettered near where their commits fall.
   Private repositories are never named.
-- **Rain:** ripples fall on the last seven days. Clear skies means no contributions,
-  drizzle means 1–4, rain 5–14 and storms 15 or more.
+- **Rain:** the ASCII glyph shower from nicholasyi.me (`| : ' ; . ! ,`) falls over
+  the map, harder or softer with the last seven days: mist for none, drizzle for
+  1–4, rain for 5–14 and storms for 15 or more. `( )` ripples splash where those
+  seven days sit on the map.
 - **Dry spells:** stretches of eight weeks or more with no contributions.
 
 The day counts come from GitHub's contribution calendar, so they match the green
@@ -35,8 +37,10 @@ This writes `assets/contour-year-{light,dark}.svg` (last 12 months) and, with
 `--save-json` and `--from-json` to snapshot the fetched public data and redraw
 it offline, and `--today` to pin the date.
 
-The SVGs animate once, with contours drawing in and then rain rippling. With
-reduced motion turned on, they show the finished map without movement.
+The SVGs animate on their own: contours draw in once, and the shower loops.
+GitHub shows README images without hover or scripts, so nothing is interactive.
+With reduced motion turned on, they show the finished map with a still scatter
+of rain.
 
 The Action makes one GraphQL request per year of history, retries server errors
 with backoff and waits out short rate limits. If it fails, it changes nothing

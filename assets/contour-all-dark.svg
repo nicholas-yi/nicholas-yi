@@ -6,14 +6,20 @@
 .c.i{stroke:#d2b18f;stroke-width:1.1}
 .t{fill:#d2b18f;fill-opacity:.035;fill-rule:evenodd;animation:fade .9s ease-out backwards}
 .late{animation:fade .6s ease-out 1.5s backwards}
-.r{fill:none;stroke:#7fb4dc;stroke-width:1.1;opacity:.45;transform-box:fill-box;transform-origin:center;animation:ripple 2.6s cubic-bezier(.2,.7,.2,1) infinite backwards}
+.rain{opacity:0.4;animation:fade 1.2s ease-out .6s backwards}
+.d{font:600 13px Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#b0b69d;text-anchor:middle}
+.still{display:none}
+.pl,.pr{font:500 13px Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;fill:#7fb4dc;text-anchor:middle;opacity:.6;animation:2.4s cubic-bezier(.2,.7,.2,1) infinite backwards}
+.pl{animation-name:pl}.pr{animation-name:pr}
 .serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
 .sans{font-family:'Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
 .halo{paint-order:stroke;stroke:#24231f;stroke-width:3.5px;stroke-linejoin:round}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0}}
-@keyframes ripple{0%{transform:scale(.12);opacity:0}12%{opacity:.9}100%{transform:scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes pl{0%{transform:translate(4px,0);opacity:0}15%{opacity:.95}100%{transform:translate(-6px,0);opacity:0}}
+@keyframes pr{0%{transform:translate(-4px,0);opacity:0}15%{opacity:.95}100%{transform:translate(6px,0);opacity:0}}
+@keyframes f98{0%{transform:translate(0,-120px);opacity:0}8%,85%{opacity:1}100%{transform:translate(5px,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.still{display:inline}.fall{display:none}}
 </style>
 <rect width="900" height="586" fill="#24231f"/>
 <text class="serif" x="24" y="30" font-size="16" fill="#c3c8b0">nicholas-yi quadrangle<tspan class="sans" font-size="12" fill="#979b88" dx="12">Since 2023</tspan></text>
@@ -49,6 +55,63 @@
 <path class="c" pathLength="1" style="animation-delay:0.56s" d="M152.9,107.9L155.1,106.4L156.6,106.1L159.6,107.0L161.1,108.1L163.8,111.5L166.0,115.8L167.1,119.6L166.8,123.9L164.5,127.1L161.9,128.6L158.1,129.5L153.6,128.8L150.1,126.9L147.8,123.9L147.0,120.4L147.8,115.9L149.4,112.4L151.8,108.8Z"/>
 <path class="c" pathLength="1" style="animation-delay:0.56s" d="M283.2,132.7L286.5,133.5L289.8,135.8L290.4,138.4L289.8,141.8L286.6,144.6L284.0,145.5L280.4,145.9L277.2,145.3L275.7,144.1L274.4,142.2L274.5,138.5L276.0,136.1L277.7,134.6L280.3,133.3Z"/>
 <path class="c i" pathLength="1" style="animation-delay:0.64s" d="M205.2,90.5L209.1,89.4L213.6,90.3L214.8,90.7L218.0,93.4L219.0,95.6L218.9,99.3L217.1,102.2L213.5,105.3L209.9,107.0L206.9,107.3L204.8,106.7L202.9,105.5L201.4,102.4L200.9,98.6L201.5,95.6L202.5,93.1Z"/>
+<g class="rain"><g class="fall">
+<text class="d" x="787.4" y="157.0" style="animation:f98 1.57s linear -0.70s infinite">|</text>
+<text class="d" x="200.6" y="157.0" style="animation:f98 1.33s linear -0.19s infinite">:</text>
+<text class="d" x="105.7" y="157.0" style="animation:f98 1.85s linear -0.15s infinite">'</text>
+<text class="d" x="56.5" y="157.0" style="animation:f98 1.79s linear -0.25s infinite">;</text>
+<text class="d" x="387.9" y="157.0" style="animation:f98 1.64s linear -1.90s infinite">.</text>
+<text class="d" x="810.3" y="157.0" style="animation:f98 1.84s linear -1.70s infinite">!</text>
+<text class="d" x="501.8" y="157.0" style="animation:f98 1.86s linear -1.25s infinite">,</text>
+<text class="d" x="619.6" y="157.0" style="animation:f98 1.62s linear -0.52s infinite">|</text>
+<text class="d" x="787.3" y="157.0" style="animation:f98 1.70s linear -0.77s infinite">:</text>
+<text class="d" x="477.0" y="157.0" style="animation:f98 1.44s linear -0.81s infinite">'</text>
+<text class="d" x="843.0" y="157.0" style="animation:f98 1.87s linear -1.78s infinite">;</text>
+<text class="d" x="794.4" y="157.0" style="animation:f98 1.70s linear -1.02s infinite">.</text>
+<text class="d" x="34.0" y="157.0" style="animation:f98 1.88s linear -1.22s infinite">!</text>
+<text class="d" x="832.7" y="157.0" style="animation:f98 1.70s linear -0.62s infinite">,</text>
+<text class="d" x="588.3" y="157.0" style="animation:f98 1.13s linear -0.64s infinite">|</text>
+<text class="d" x="146.6" y="157.0" style="animation:f98 1.14s linear -1.92s infinite">:</text>
+<text class="d" x="100.3" y="157.0" style="animation:f98 1.54s linear -0.50s infinite">'</text>
+<text class="d" x="387.6" y="157.0" style="animation:f98 1.62s linear -0.52s infinite">;</text>
+<text class="d" x="467.3" y="157.0" style="animation:f98 1.67s linear -0.91s infinite">.</text>
+<text class="d" x="480.0" y="157.0" style="animation:f98 1.41s linear -0.28s infinite">!</text>
+<text class="d" x="215.5" y="157.0" style="animation:f98 1.47s linear -0.52s infinite">,</text>
+<text class="d" x="722.0" y="157.0" style="animation:f98 1.54s linear -1.28s infinite">|</text>
+<text class="d" x="611.4" y="157.0" style="animation:f98 1.57s linear -0.33s infinite">:</text>
+<text class="d" x="760.8" y="157.0" style="animation:f98 1.77s linear -0.24s infinite">'</text>
+<text class="d" x="533.2" y="157.0" style="animation:f98 1.27s linear -0.04s infinite">;</text>
+<text class="d" x="367.6" y="157.0" style="animation:f98 1.11s linear -0.20s infinite">.</text>
+<text class="d" x="621.9" y="157.0" style="animation:f98 1.41s linear -0.02s infinite">!</text>
+</g><g class="still">
+<text class="d" x="787.4" y="128.9">|</text>
+<text class="d" x="200.6" y="102.8">:</text>
+<text class="d" x="105.7" y="110.6">'</text>
+<text class="d" x="56.5" y="107.3">;</text>
+<text class="d" x="387.9" y="95.8">.</text>
+<text class="d" x="810.3" y="120.4">!</text>
+<text class="d" x="501.8" y="73.8">,</text>
+<text class="d" x="619.6" y="125.6">|</text>
+<text class="d" x="787.3" y="146.4">:</text>
+<text class="d" x="477.0" y="89.3">'</text>
+<text class="d" x="843.0" y="84.8">;</text>
+<text class="d" x="794.4" y="73.7">.</text>
+<text class="d" x="34.0" y="153.5">!</text>
+<text class="d" x="832.7" y="154.9">,</text>
+<text class="d" x="588.3" y="92.2">|</text>
+<text class="d" x="146.6" y="119.3">:</text>
+<text class="d" x="100.3" y="91.1">'</text>
+<text class="d" x="387.6" y="143.3">;</text>
+<text class="d" x="467.3" y="123.5">.</text>
+<text class="d" x="480.0" y="83.7">!</text>
+<text class="d" x="215.5" y="130.0">,</text>
+<text class="d" x="722.0" y="155.6">|</text>
+<text class="d" x="611.4" y="108.8">:</text>
+<text class="d" x="760.8" y="138.1">'</text>
+<text class="d" x="533.2" y="146.1">;</text>
+<text class="d" x="367.6" y="126.9">.</text>
+<text class="d" x="621.9" y="102.3">!</text>
+</g></g>
 </g>
 <rect x="24" y="62" width="852" height="98" fill="none" stroke="#4a4840"/>
 <path d="M87.1,62v4M87.1,160v-4M150.2,62v4M150.2,160v-4M213.3,62v4M213.3,160v-4M292.2,62v4M292.2,160v-4M355.3,62v4M355.3,160v-4M418.4,62v4M418.4,160v-4M497.3,62v4M497.3,160v-4M560.4,62v4M560.4,160v-4M639.3,62v4M639.3,160v-4M702.4,62v4M702.4,160v-4M765.6,62v4M765.6,160v-4" stroke="#4a4840"/>
@@ -68,6 +131,63 @@
 <path class="c" pathLength="1" style="animation-delay:0.24s" d="M785.9,211.3L791.9,209.5L798.6,208.9L805.4,209.6L811.2,211.4L815.8,214.3L818.3,217.3L819.5,221.1L818.9,224.9L817.9,226.9L814.9,229.9L811.0,232.2L806.1,233.9L801.6,234.6L796.4,234.7L791.9,234.1L787.3,232.9L781.7,229.8L779.4,227.3L778.0,224.8L777.4,221.9L778.1,218.3L779.8,215.6L781.7,213.7Z"/>
 <path class="c i" pathLength="1" style="animation-delay:0.32s" d="M787.0,214.5L791.9,212.7L796.4,211.9L801.6,212.0L806.1,213.0L810.1,214.7L813.4,217.6L814.9,220.6L814.7,223.4L812.2,227.3L808.7,229.7L805.4,230.8L797.9,231.8L790.5,230.6L788.0,229.6L784.5,227.2L782.3,223.4L782.1,221.1L783.1,218.2L784.6,216.4Z"/>
 <path class="c" pathLength="1" style="animation-delay:0.40s" d="M792.4,217.4L795.6,216.5L798.6,216.2L804.4,217.4L805.6,218.0L807.5,220.5L807.4,223.3L805.9,225.1L803.0,226.9L798.6,227.4L793.6,226.8L789.9,224.3L789.1,221.9L789.7,219.9L791.1,218.2Z"/>
+<g class="rain"><g class="fall">
+<text class="d" x="219.2" y="281.0" style="animation:f98 1.12s linear -0.06s infinite">|</text>
+<text class="d" x="130.0" y="281.0" style="animation:f98 1.63s linear -1.49s infinite">:</text>
+<text class="d" x="863.0" y="281.0" style="animation:f98 1.19s linear -0.13s infinite">'</text>
+<text class="d" x="243.3" y="281.0" style="animation:f98 1.67s linear -1.65s infinite">;</text>
+<text class="d" x="346.6" y="281.0" style="animation:f98 1.89s linear -1.52s infinite">.</text>
+<text class="d" x="80.2" y="281.0" style="animation:f98 1.48s linear -0.06s infinite">!</text>
+<text class="d" x="125.1" y="281.0" style="animation:f98 1.66s linear -0.09s infinite">,</text>
+<text class="d" x="378.8" y="281.0" style="animation:f98 1.80s linear -0.75s infinite">|</text>
+<text class="d" x="566.7" y="281.0" style="animation:f98 1.76s linear -0.89s infinite">:</text>
+<text class="d" x="287.7" y="281.0" style="animation:f98 1.51s linear -0.87s infinite">'</text>
+<text class="d" x="319.0" y="281.0" style="animation:f98 1.59s linear -0.81s infinite">;</text>
+<text class="d" x="296.8" y="281.0" style="animation:f98 1.35s linear -0.62s infinite">.</text>
+<text class="d" x="138.0" y="281.0" style="animation:f98 1.19s linear -0.30s infinite">!</text>
+<text class="d" x="63.0" y="281.0" style="animation:f98 1.58s linear -1.94s infinite">,</text>
+<text class="d" x="663.5" y="281.0" style="animation:f98 1.77s linear -1.00s infinite">|</text>
+<text class="d" x="649.6" y="281.0" style="animation:f98 1.89s linear -1.55s infinite">:</text>
+<text class="d" x="651.2" y="281.0" style="animation:f98 1.38s linear -0.49s infinite">'</text>
+<text class="d" x="577.1" y="281.0" style="animation:f98 1.68s linear -0.75s infinite">;</text>
+<text class="d" x="343.4" y="281.0" style="animation:f98 1.42s linear -1.50s infinite">.</text>
+<text class="d" x="321.6" y="281.0" style="animation:f98 1.75s linear -1.04s infinite">!</text>
+<text class="d" x="95.6" y="281.0" style="animation:f98 1.58s linear -0.15s infinite">,</text>
+<text class="d" x="87.1" y="281.0" style="animation:f98 1.17s linear -1.23s infinite">|</text>
+<text class="d" x="805.6" y="281.0" style="animation:f98 1.80s linear -0.78s infinite">:</text>
+<text class="d" x="240.8" y="281.0" style="animation:f98 1.43s linear -1.75s infinite">'</text>
+<text class="d" x="580.1" y="281.0" style="animation:f98 1.38s linear -0.26s infinite">;</text>
+<text class="d" x="492.6" y="281.0" style="animation:f98 1.37s linear -1.59s infinite">.</text>
+<text class="d" x="558.2" y="281.0" style="animation:f98 1.79s linear -1.18s infinite">!</text>
+</g><g class="still">
+<text class="d" x="219.2" y="235.2">|</text>
+<text class="d" x="130.0" y="258.5">:</text>
+<text class="d" x="863.0" y="229.4">'</text>
+<text class="d" x="243.3" y="244.0">;</text>
+<text class="d" x="346.6" y="212.0">.</text>
+<text class="d" x="80.2" y="274.7">!</text>
+<text class="d" x="125.1" y="244.3">,</text>
+<text class="d" x="378.8" y="265.1">|</text>
+<text class="d" x="566.7" y="214.5">:</text>
+<text class="d" x="287.7" y="244.4">'</text>
+<text class="d" x="319.0" y="235.8">;</text>
+<text class="d" x="296.8" y="198.1">.</text>
+<text class="d" x="138.0" y="240.7">!</text>
+<text class="d" x="63.0" y="273.0">,</text>
+<text class="d" x="663.5" y="218.8">|</text>
+<text class="d" x="649.6" y="221.4">:</text>
+<text class="d" x="651.2" y="232.7">'</text>
+<text class="d" x="577.1" y="233.1">;</text>
+<text class="d" x="343.4" y="228.9">.</text>
+<text class="d" x="321.6" y="231.3">!</text>
+<text class="d" x="95.6" y="255.3">,</text>
+<text class="d" x="87.1" y="238.6">|</text>
+<text class="d" x="805.6" y="258.4">:</text>
+<text class="d" x="240.8" y="268.7">'</text>
+<text class="d" x="580.1" y="223.5">;</text>
+<text class="d" x="492.6" y="211.2">.</text>
+<text class="d" x="558.2" y="251.2">!</text>
+</g></g>
 </g>
 <rect x="24" y="186" width="852" height="98" fill="none" stroke="#4a4840"/>
 <path d="M24.0,186v4M24.0,284v-4M87.1,186v4M87.1,284v-4M150.2,186v4M150.2,284v-4M229.1,186v4M229.1,284v-4M292.2,186v4M292.2,284v-4M355.3,186v4M355.3,284v-4M434.2,186v4M434.2,284v-4M497.3,186v4M497.3,284v-4M576.2,186v4M576.2,284v-4M639.3,186v4M639.3,284v-4M702.4,186v4M702.4,284v-4M781.3,186v4M781.3,284v-4" stroke="#4a4840"/>
@@ -75,6 +195,63 @@
 <clipPath id="m2"><rect x="24" y="310" width="852" height="98"/></clipPath>
 <g clip-path="url(#m2)">
 <path d="M21.0,359.0h6M24.0,356.0v6M84.1,359.0h6M87.1,356.0v6M147.2,359.0h6M150.2,356.0v6M226.1,359.0h6M229.1,356.0v6M289.2,359.0h6M292.2,356.0v6M368.1,359.0h6M371.1,356.0v6M431.2,359.0h6M434.2,356.0v6M494.3,359.0h6M497.3,356.0v6M573.2,359.0h6M576.2,356.0v6M636.3,359.0h6M639.3,356.0v6M699.4,359.0h6M702.4,356.0v6M778.3,359.0h6M781.3,356.0v6" stroke="#4a4840"/>
+<g class="rain"><g class="fall">
+<text class="d" x="832.1" y="405.0" style="animation:f98 1.16s linear -0.54s infinite">|</text>
+<text class="d" x="518.1" y="405.0" style="animation:f98 1.48s linear -1.88s infinite">:</text>
+<text class="d" x="310.1" y="405.0" style="animation:f98 1.59s linear -1.32s infinite">'</text>
+<text class="d" x="408.3" y="405.0" style="animation:f98 1.65s linear -1.51s infinite">;</text>
+<text class="d" x="808.2" y="405.0" style="animation:f98 1.54s linear -0.94s infinite">.</text>
+<text class="d" x="400.5" y="405.0" style="animation:f98 1.31s linear -0.26s infinite">!</text>
+<text class="d" x="117.4" y="405.0" style="animation:f98 1.11s linear -0.66s infinite">,</text>
+<text class="d" x="522.9" y="405.0" style="animation:f98 1.74s linear -0.07s infinite">|</text>
+<text class="d" x="567.1" y="405.0" style="animation:f98 1.84s linear -0.11s infinite">:</text>
+<text class="d" x="512.5" y="405.0" style="animation:f98 1.52s linear -1.03s infinite">'</text>
+<text class="d" x="30.5" y="405.0" style="animation:f98 1.24s linear -1.47s infinite">;</text>
+<text class="d" x="365.4" y="405.0" style="animation:f98 1.43s linear -1.80s infinite">.</text>
+<text class="d" x="577.2" y="405.0" style="animation:f98 1.58s linear -1.18s infinite">!</text>
+<text class="d" x="624.6" y="405.0" style="animation:f98 1.49s linear -1.98s infinite">,</text>
+<text class="d" x="138.0" y="405.0" style="animation:f98 1.49s linear -0.15s infinite">|</text>
+<text class="d" x="239.4" y="405.0" style="animation:f98 1.21s linear -0.05s infinite">:</text>
+<text class="d" x="50.5" y="405.0" style="animation:f98 1.71s linear -1.20s infinite">'</text>
+<text class="d" x="674.3" y="405.0" style="animation:f98 1.14s linear -0.15s infinite">;</text>
+<text class="d" x="718.9" y="405.0" style="animation:f98 1.64s linear -1.89s infinite">.</text>
+<text class="d" x="195.2" y="405.0" style="animation:f98 1.41s linear -1.76s infinite">!</text>
+<text class="d" x="103.1" y="405.0" style="animation:f98 1.26s linear -0.22s infinite">,</text>
+<text class="d" x="66.6" y="405.0" style="animation:f98 1.71s linear -1.03s infinite">|</text>
+<text class="d" x="821.8" y="405.0" style="animation:f98 1.63s linear -0.36s infinite">:</text>
+<text class="d" x="46.8" y="405.0" style="animation:f98 1.59s linear -0.02s infinite">'</text>
+<text class="d" x="404.6" y="405.0" style="animation:f98 1.28s linear -1.09s infinite">;</text>
+<text class="d" x="484.8" y="405.0" style="animation:f98 1.45s linear -1.87s infinite">.</text>
+<text class="d" x="556.1" y="405.0" style="animation:f98 1.16s linear -0.27s infinite">!</text>
+</g><g class="still">
+<text class="d" x="832.1" y="365.3">|</text>
+<text class="d" x="518.1" y="387.7">:</text>
+<text class="d" x="310.1" y="367.5">'</text>
+<text class="d" x="408.3" y="324.4">;</text>
+<text class="d" x="808.2" y="348.2">.</text>
+<text class="d" x="400.5" y="367.5">!</text>
+<text class="d" x="117.4" y="376.6">,</text>
+<text class="d" x="522.9" y="380.5">|</text>
+<text class="d" x="567.1" y="400.3">:</text>
+<text class="d" x="512.5" y="339.3">'</text>
+<text class="d" x="30.5" y="378.4">;</text>
+<text class="d" x="365.4" y="391.0">.</text>
+<text class="d" x="577.2" y="358.0">!</text>
+<text class="d" x="624.6" y="400.0">,</text>
+<text class="d" x="138.0" y="341.0">|</text>
+<text class="d" x="239.4" y="358.9">:</text>
+<text class="d" x="50.5" y="378.2">'</text>
+<text class="d" x="674.3" y="368.2">;</text>
+<text class="d" x="718.9" y="337.2">.</text>
+<text class="d" x="195.2" y="382.7">!</text>
+<text class="d" x="103.1" y="338.8">,</text>
+<text class="d" x="66.6" y="329.9">|</text>
+<text class="d" x="821.8" y="334.2">:</text>
+<text class="d" x="46.8" y="373.6">'</text>
+<text class="d" x="404.6" y="393.3">;</text>
+<text class="d" x="484.8" y="329.1">.</text>
+<text class="d" x="556.1" y="376.4">!</text>
+</g></g>
 </g>
 <rect x="24" y="310" width="852" height="98" fill="none" stroke="#4a4840"/>
 <path d="M24.0,310v4M24.0,408v-4M87.1,310v4M87.1,408v-4M150.2,310v4M150.2,408v-4M229.1,310v4M229.1,408v-4M292.2,310v4M292.2,408v-4M371.1,310v4M371.1,408v-4M434.2,310v4M434.2,408v-4M497.3,310v4M497.3,408v-4M576.2,310v4M576.2,408v-4M639.3,310v4M639.3,408v-4M702.4,310v4M702.4,408v-4M781.3,310v4M781.3,408v-4" stroke="#4a4840"/>
@@ -109,13 +286,70 @@
 <path class="c i" pathLength="1" style="animation-delay:0.64s" d="M781.7,459.8L783.5,462.4L783.8,463.9L781.6,477.4L780.0,481.9L778.9,484.0L775.9,487.0L766.7,491.9L765.5,493.3L766.0,496.6L770.6,506.6L771.2,510.4L770.6,513.9L769.3,516.3L765.0,520.2L760.5,522.7L753.6,525.2L746.9,526.3L741.6,526.3L734.1,524.6L721.6,519.6L706.9,516.7L703.7,514.9L702.0,513.3L700.7,510.8L701.1,508.8L703.8,504.8L709.7,501.7L717.8,498.5L728.3,493.1L736.4,491.1L753.6,490.7L758.6,489.9L759.5,488.6L760.2,486.4L760.4,480.4L761.3,475.9L764.3,469.8L767.4,466.6L772.2,463.3L777.6,460.9Z"/>
 <path class="c" pathLength="1" style="animation-delay:0.72s" d="M739.1,495.7L745.9,495.6L752.1,496.6L757.7,498.8L761.1,501.2L764.0,504.6L765.7,508.9L765.5,512.6L763.2,516.4L758.5,519.7L754.4,521.4L748.3,522.7L742.7,522.8L737.9,521.8L733.0,520.0L717.9,511.0L717.4,509.6L718.0,507.5L725.2,501.7L731.9,497.6Z"/>
 <path class="c i" pathLength="1" style="animation-delay:0.80s" d="M739.5,501.7L743.9,501.2L748.7,501.6L755.0,504.4L758.0,507.9L758.5,511.0L757.5,513.5L753.0,516.8L747.6,518.1L741.6,517.7L736.9,515.9L733.9,513.7L732.7,511.8L732.0,509.6L732.1,508.1L733.8,504.8Z"/>
-<circle class="r" cx="795.7" cy="461.3" r="9.5" style="animation-delay:3.51s"/>
-<circle class="r" cx="798.6" cy="457.6" r="7.7" style="animation-delay:3.55s"/>
-<circle class="r" cx="775.8" cy="458.6" r="6.3" style="animation-delay:2.46s"/>
-<circle class="r" cx="793.8" cy="446.7" r="7.6" style="animation-delay:3.87s"/>
-<circle class="r" cx="791.4" cy="452.7" r="6.1" style="animation-delay:2.32s"/>
-<circle class="r" cx="780.3" cy="452.8" r="8.1" style="animation-delay:4.10s"/>
-<circle class="r" cx="785.1" cy="464.2" r="6.0" style="animation-delay:4.16s"/>
+<g class="rain"><g class="fall">
+<text class="d" x="536.9" y="529.0" style="animation:f98 1.51s linear -0.85s infinite">|</text>
+<text class="d" x="365.7" y="529.0" style="animation:f98 1.42s linear -0.31s infinite">:</text>
+<text class="d" x="470.3" y="529.0" style="animation:f98 1.63s linear -0.99s infinite">'</text>
+<text class="d" x="614.6" y="529.0" style="animation:f98 1.72s linear -1.20s infinite">;</text>
+<text class="d" x="289.9" y="529.0" style="animation:f98 1.43s linear -0.24s infinite">.</text>
+<text class="d" x="150.7" y="529.0" style="animation:f98 1.78s linear -1.25s infinite">!</text>
+<text class="d" x="316.6" y="529.0" style="animation:f98 1.52s linear -0.25s infinite">,</text>
+<text class="d" x="713.8" y="529.0" style="animation:f98 1.56s linear -1.58s infinite">|</text>
+<text class="d" x="95.3" y="529.0" style="animation:f98 1.50s linear -0.76s infinite">:</text>
+<text class="d" x="173.2" y="529.0" style="animation:f98 1.64s linear -1.36s infinite">'</text>
+<text class="d" x="390.0" y="529.0" style="animation:f98 1.10s linear -0.67s infinite">;</text>
+<text class="d" x="847.5" y="529.0" style="animation:f98 1.66s linear -1.35s infinite">.</text>
+<text class="d" x="470.2" y="529.0" style="animation:f98 1.49s linear -1.11s infinite">!</text>
+<text class="d" x="432.9" y="529.0" style="animation:f98 1.70s linear -0.68s infinite">,</text>
+<text class="d" x="336.0" y="529.0" style="animation:f98 1.61s linear -0.98s infinite">|</text>
+<text class="d" x="276.5" y="529.0" style="animation:f98 1.39s linear -1.53s infinite">:</text>
+<text class="d" x="688.0" y="529.0" style="animation:f98 1.61s linear -0.48s infinite">'</text>
+<text class="d" x="797.7" y="529.0" style="animation:f98 1.81s linear -0.15s infinite">;</text>
+<text class="d" x="652.0" y="529.0" style="animation:f98 1.89s linear -0.98s infinite">.</text>
+<text class="d" x="654.7" y="529.0" style="animation:f98 1.11s linear -0.47s infinite">!</text>
+<text class="d" x="372.7" y="529.0" style="animation:f98 1.57s linear -1.33s infinite">,</text>
+<text class="d" x="260.9" y="529.0" style="animation:f98 1.35s linear -1.43s infinite">|</text>
+<text class="d" x="421.3" y="529.0" style="animation:f98 1.10s linear -0.85s infinite">:</text>
+<text class="d" x="632.4" y="529.0" style="animation:f98 1.77s linear -1.03s infinite">'</text>
+<text class="d" x="199.5" y="529.0" style="animation:f98 1.71s linear -1.09s infinite">;</text>
+<text class="d" x="60.6" y="529.0" style="animation:f98 1.15s linear -1.52s infinite">.</text>
+<text class="d" x="200.7" y="529.0" style="animation:f98 1.57s linear -0.83s infinite">!</text>
+</g><g class="still">
+<text class="d" x="536.9" y="497.0">|</text>
+<text class="d" x="365.7" y="507.3">:</text>
+<text class="d" x="470.3" y="466.7">'</text>
+<text class="d" x="614.6" y="484.6">;</text>
+<text class="d" x="289.9" y="485.9">.</text>
+<text class="d" x="150.7" y="519.2">!</text>
+<text class="d" x="316.6" y="455.3">,</text>
+<text class="d" x="713.8" y="478.1">|</text>
+<text class="d" x="95.3" y="526.0">:</text>
+<text class="d" x="173.2" y="459.3">'</text>
+<text class="d" x="390.0" y="498.8">;</text>
+<text class="d" x="847.5" y="447.9">.</text>
+<text class="d" x="470.2" y="476.1">!</text>
+<text class="d" x="432.9" y="481.6">,</text>
+<text class="d" x="336.0" y="508.1">|</text>
+<text class="d" x="276.5" y="524.3">:</text>
+<text class="d" x="688.0" y="518.7">'</text>
+<text class="d" x="797.7" y="527.3">;</text>
+<text class="d" x="652.0" y="510.2">.</text>
+<text class="d" x="654.7" y="487.0">!</text>
+<text class="d" x="372.7" y="507.2">,</text>
+<text class="d" x="260.9" y="477.0">|</text>
+<text class="d" x="421.3" y="456.5">:</text>
+<text class="d" x="632.4" y="496.9">'</text>
+<text class="d" x="199.5" y="486.1">;</text>
+<text class="d" x="60.6" y="467.9">.</text>
+<text class="d" x="200.7" y="509.5">!</text>
+</g></g>
+<text class="pl" x="791.7" y="465.3" style="animation-delay:3.51s">(</text><text class="pr" x="799.7" y="465.3" style="animation-delay:3.51s">)</text>
+<text class="pl" x="794.6" y="461.6" style="animation-delay:3.55s">(</text><text class="pr" x="802.6" y="461.6" style="animation-delay:3.55s">)</text>
+<text class="pl" x="771.8" y="462.6" style="animation-delay:2.46s">(</text><text class="pr" x="779.8" y="462.6" style="animation-delay:2.46s">)</text>
+<text class="pl" x="789.8" y="450.7" style="animation-delay:3.87s">(</text><text class="pr" x="797.8" y="450.7" style="animation-delay:3.87s">)</text>
+<text class="pl" x="787.4" y="456.7" style="animation-delay:2.32s">(</text><text class="pr" x="795.4" y="456.7" style="animation-delay:2.32s">)</text>
+<text class="pl" x="776.3" y="456.8" style="animation-delay:4.10s">(</text><text class="pr" x="784.3" y="456.8" style="animation-delay:4.10s">)</text>
+<text class="pl" x="781.1" y="468.2" style="animation-delay:4.16s">(</text><text class="pr" x="789.1" y="468.2" style="animation-delay:4.16s">)</text>
 </g>
 <rect x="24" y="434" width="852" height="98" fill="none" stroke="#4a4840"/>
 <path d="M24.0,434v4M24.0,532v-4M102.9,434v4M102.9,532v-4M166.0,434v4M166.0,532v-4M229.1,434v4M229.1,532v-4M292.2,434v4M292.2,532v-4M371.1,434v4M371.1,532v-4M434.2,434v4M434.2,532v-4M497.3,434v4M497.3,532v-4M576.2,434v4M576.2,532v-4M639.3,434v4M639.3,532v-4M718.2,434v4M718.2,532v-4M781.3,434v4M781.3,532v-4" stroke="#4a4840"/>

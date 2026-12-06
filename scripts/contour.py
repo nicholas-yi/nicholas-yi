@@ -3,8 +3,9 @@
 Each day's contribution count raises the ground at that day's square of the
 contribution calendar (columns are weeks, rows are weekdays). The smoothed
 terrain is traced with contour lines, the busiest day gets a spot height, the
-busiest public repositories are lettered as place names, and rain ripples fall
-on the most recent week in proportion to the last seven days of activity.
+busiest public repositories are lettered as place names, and an ASCII shower
+(the glyph rain from nicholasyi.me) falls harder or softer with the last seven
+days of activity, splashing ( ) ripples onto the most recent week.
 
     GITHUB_TOKEN=... python scripts/contour.py nicholas-yi --since 2023-01-01
 
@@ -58,6 +59,7 @@ THEMES = {
         "tint": "#8a6248",
         "form": "#c9c1ad",
         "rain": "#3d7bab",
+        "glyph": "#344840",
     },
     "dark": {
         "paper": "#24231f",
@@ -69,9 +71,13 @@ THEMES = {
         "tint": "#d2b18f",
         "form": "#45433b",
         "rain": "#7fb4dc",
+        "glyph": "#b0b69d",
     },
 }
 
+MONO = "Consolas,ui-monospace,SFMono-Regular,Menlo,monospace"
+RAIN_GLYPHS = ("|", ":", "'", ";", ".", "!", ",")
+SHOWER = {"Mist": 0.25, "Drizzle": 0.5, "Rain": 0.85, "Storms": 1.3}
 SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif"
 SANS = "'Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif"
 
@@ -212,7 +218,7 @@ def last_week_total(days: dict[dt.date, int], today: dt.date) -> int:
 
 def weather(total: int) -> str:
     if total == 0:
-        return "Clear skies"
+        return "Mist"
     if total < 5:
         return "Drizzle"
     if total < 15:
@@ -583,6 +589,22 @@ def ripples(frame: Frame, days: dict[dt.date, int], today: dt.date, seed: str):
     return drops
 
 
+def shower(frame: Frame, sky: str, seed: str):
+    """(x, still_y, glyph, duration, delay) for glyph raindrops falling across ``frame``."""
+    rng = random.Random(f"{seed}:{frame.first}")
+    count = round(frame.map_w * frame.map_h / 2600 * SHOWER[sky])
+    return [
+        (
+            frame.map_x + rng.uniform(4, frame.map_w - 4),
+            frame.map_y + rng.uniform(10, frame.map_h - 4),
+            RAIN_GLYPHS[k % len(RAIN_GLYPHS)],
+            rng.uniform(1.1, 1.9),
+            -rng.uniform(0, 2),
+        )
+        for k in range(count)
+    ]
+
+
 def render(history: History, frames: list[Frame], today: dt.date, theme: str, span_label: str) -> str:
     c = THEMES[theme]
     view_days = {d: n for d, n in history.days.items() if n > 0 and any(f.contains(d) for f in frames)}
@@ -623,14 +645,20 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
 .c.i{{stroke:{c['index']};stroke-width:1.1}}
 .t{{fill:{c['tint']};fill-opacity:.035;fill-rule:evenodd;animation:fade .9s ease-out backwards}}
 .late{{animation:fade .6s ease-out 1.5s backwards}}
-.r{{fill:none;stroke:{c['rain']};stroke-width:1.1;opacity:.45;transform-box:fill-box;transform-origin:center;animation:ripple 2.6s cubic-bezier(.2,.7,.2,1) infinite backwards}}
+.rain{{opacity:{.42 if theme == 'light' else .4};animation:fade 1.2s ease-out .6s backwards}}
+.d{{font:600 13px {MONO};fill:{c['glyph']};text-anchor:middle}}
+.still{{display:none}}
+.pl,.pr{{font:500 13px {MONO};fill:{c['rain']};text-anchor:middle;opacity:.6;animation:2.4s cubic-bezier(.2,.7,.2,1) infinite backwards}}
+.pl{{animation-name:pl}}.pr{{animation-name:pr}}
 .serif{{font-family:{SERIF}}}
 .sans{{font-family:{SANS};font-variant-numeric:tabular-nums}}
 .halo{{paint-order:stroke;stroke:{c['paper']};stroke-width:3.5px;stroke-linejoin:round}}
 @keyframes draw{{from{{stroke-dashoffset:1}}}}
 @keyframes fade{{from{{opacity:0}}}}
-@keyframes ripple{{0%{{transform:scale(.12);opacity:0}}12%{{opacity:.9}}100%{{transform:scale(1);opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+@keyframes pl{{0%{{transform:translate(4px,0);opacity:0}}15%{{opacity:.95}}100%{{transform:translate(-6px,0);opacity:0}}}}
+@keyframes pr{{0%{{transform:translate(-4px,0);opacity:0}}15%{{opacity:.95}}100%{{transform:translate(6px,0);opacity:0}}}}
+{''.join(f'@keyframes f{h}{{0%{{transform:translate(0,-{h + 22}px);opacity:0}}8%,85%{{opacity:1}}100%{{transform:translate(5px,0);opacity:0}}}}' for h in sorted({round(f.map_h) for f in frames}))}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.still{{display:inline}}.fall{{display:none}}}}
 </style>""")
     add(f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>')
     add(f'<text class="serif" x="{mx}" y="30" font-size="16" fill="{c["ink"]}">{escape(history.login)} quadrangle'
@@ -660,8 +688,19 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
                 if d:
                     add(f'<path class="{"c i" if index else "c"}" pathLength="1" '
                         f'style="animation-delay:{0.08 * k:.2f}s" d="{d}"/>')
+        drops = shower(frame, sky, seed)
+        add('<g class="rain"><g class="fall">')
+        for x, _, glyph, duration, delay in drops:
+            add(f'<text class="d" x="{x:.1f}" y="{frame.bottom - 3:.1f}" '
+                f'style="animation:f{round(frame.map_h)} {duration:.2f}s linear {delay:.2f}s infinite">{escape(glyph)}</text>')
+        add('</g><g class="still">')
+        for x, y, glyph, _, _ in drops:
+            add(f'<text class="d" x="{x:.1f}" y="{y:.1f}">{escape(glyph)}</text>')
+        add("</g></g>")
         for x, y, r, delay in ripples(frame, history.days, today, seed):
-            add(f'<circle class="r" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" style="animation-delay:{1.6 + delay:.2f}s"/>')
+            style = f'style="animation-delay:{1.6 + delay:.2f}s"'
+            add(f'<text class="pl" x="{x - 4:.1f}" y="{y + 4:.1f}" {style}>(</text>'
+                f'<text class="pr" x="{x + 4:.1f}" y="{y + 4:.1f}" {style}>)</text>')
         add("</g>")
         add(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" fill="none" stroke="{c["frame"]}"/>')
         ticks_d = "".join(f"M{x:.1f},{my}v4M{x:.1f},{my + mh}v-4" for _, x in ticks)

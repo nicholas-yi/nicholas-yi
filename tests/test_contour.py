@@ -186,7 +186,7 @@ class WeatherTests(unittest.TestCase):
     def test_weather_thresholds(self):
         self.assertEqual(
             [contour.weather(n) for n in (0, 1, 4, 5, 14, 15)],
-            ["Clear skies", "Drizzle", "Drizzle", "Rain", "Rain", "Storms"],
+            ["Mist", "Drizzle", "Drizzle", "Rain", "Rain", "Storms"],
         )
 
     def test_last_week_counts_today_and_six_days_before(self):
@@ -233,8 +233,25 @@ class RenderTests(unittest.TestCase):
         self.assertTrue(all(abs(d[0] - x) <= max(frame.col_w, 10) for d in drops))
         h.days.pop(D(2026, 12, 1))
         svg = self.render(h)
-        self.assertNotIn('class="r"', svg)
-        self.assertIn("Clear skies this week", svg)
+        self.assertNotIn('class="pl"', svg)
+        self.assertIn("Mist this week", svg)
+
+    def test_shower_strength_follows_the_weather(self):
+        (frame,) = contour.year_view(TODAY)
+        counts = [len(contour.shower(frame, sky, "s")) for sky in ("Mist", "Drizzle", "Rain", "Storms")]
+        self.assertEqual(counts, sorted(counts))
+        self.assertGreater(counts[0], 0)
+        drops = contour.shower(frame, "Rain", "s")
+        self.assertTrue({glyph for _, _, glyph, _, _ in drops} <= set(contour.RAIN_GLYPHS))
+        self.assertTrue(all(frame.map_x <= x <= frame.map_x + frame.map_w for x, *_ in drops))
+
+    def test_reduced_motion_swaps_falling_rain_for_a_still_scatter(self):
+        svg = self.render(busy_history())
+        self.assertIn(".still{display:inline}.fall{display:none}", svg)
+        root = ET.fromstring(svg)
+        still = [g for g in root.iter(f"{SVG}g") if g.get("class") == "still"]
+        fall = [g for g in root.iter(f"{SVG}g") if g.get("class") == "fall"]
+        self.assertEqual(len(still[0]), len(fall[0]))
 
     def test_atlas_letters_older_repos_and_dry_years(self):
         svg = self.render(busy_history(), contour.atlas_view(D(2023, 1, 1), TODAY))
