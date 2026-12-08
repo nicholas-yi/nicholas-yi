@@ -27,7 +27,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
           python3 scripts/contour.py "${{ github.repository_owner }}" --since 2023-01-01
-          --gap-note "my coding then lived on a CMU school account (since lost)"
+          --gap-note "my coding then lived on a CMU school account (since lost access)"
 
       - name: Commit if the maps changed
         run: |

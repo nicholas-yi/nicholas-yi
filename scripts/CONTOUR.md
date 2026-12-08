@@ -19,7 +19,7 @@ profile README. It's regenerated every day by
 - **Dry spells:** stretches of eight weeks or more with no contributions. With
   `--gap-note`, they're hatched and lettered "Unsurveyed" instead, and the note
   appears in a legend. The profile uses this because my coding in those stretches
-  lived on a CMU school account that's since been lost.
+  lived on a CMU school account I've since lost access to.
 
 The day counts come from GitHub's contribution calendar, so they match the green
 squares on the profile, including private contributions when the profile shows
