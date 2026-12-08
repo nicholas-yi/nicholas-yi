@@ -2,7 +2,7 @@ name: Contour map
 
 on:
   schedule:
-    - cron: "0 2 * * *" # daily, 21:00 US Eastern standard time (22:00 during daylight time)
+    - cron: "23 2 * * *" # daily, 21:23 US Eastern standard time; off the hour, when GitHub drops fewer scheduled runs
   workflow_dispatch:
 
 permissions:
