@@ -549,13 +549,15 @@ def dry_spell(frame: Frame, days: dict[dt.date, int], today: dt.date) -> tuple[d
     return None
 
 
-def spell_text(start: dt.date, end: dt.date) -> str:
+def spell_text(start: dt.date, end: dt.date, unsurveyed: bool = False) -> str:
+    name = "Unsurveyed" if unsurveyed else "Dry spell"
     length = (end - start).days + 1
     if length >= 360:
-        return "Dry all year" if (start.month, start.day, end.month, end.day) == (1, 1, 12, 31) else "Dry spell, over a year"
+        whole_year = (start.month, start.day, end.month, end.day) == (1, 1, 12, 31)
+        return ("Unsurveyed all year" if unsurveyed else "Dry all year") if whole_year else f"{name}, over a year"
     if length >= 90:
-        return f"Dry spell, {round(length / 30.44)} months"
-    return f"Dry spell, {length // 7} weeks"
+        return f"{name}, {round(length / 30.44)} months"
+    return f"{name}, {length // 7} weeks"
 
 
 def month_ticks(frame: Frame):
@@ -605,7 +607,10 @@ def shower(frame: Frame, sky: str, seed: str):
     ]
 
 
-def render(history: History, frames: list[Frame], today: dt.date, theme: str, span_label: str) -> str:
+def render(
+    history: History, frames: list[Frame], today: dt.date, theme: str, span_label: str, gap_note: str | None = None
+) -> str:
+    """Draw ``frames`` as one SVG. With ``gap_note``, quiet stretches are hatched as "Unsurveyed" and explained."""
     c = THEMES[theme]
     view_days = {d: n for d, n in history.days.items() if n > 0 and any(f.contains(d) for f in frames)}
     total = sum(view_days.values())
@@ -619,11 +624,13 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
     ]
     levels = contour_levels(max(g.peak for g in grids))
     busiest = max(view_days.items(), key=lambda kv: (kv[1], kv[0])) if view_days else None
+    spells = [dry_spell(f, history.days, today) for f in frames]
+    legend = bool(gap_note and any(spells))
 
     mx, mw = frames[0].map_x, frames[0].map_w
     W = 900
     last_bottom = frames[-1].bottom
-    H = int(last_bottom + 54)
+    H = int(last_bottom + (74 if legend else 54))
     out = []
     add = out.append
 
@@ -632,6 +639,8 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
     if busiest:
         summary += f" Busiest day: {_date(busiest[0])} with {busiest[1]}."
     summary += f" This week: {sky.lower()}, {_plural(week_total, 'contribution')} in the last 7 days."
+    if legend:
+        summary += f" Hatched, unsurveyed stretches: {gap_note}."
     layout = "one strip per year, " if len(frames) > 1 else ""
 
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -661,6 +670,9 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.still{{display:inline}}.fall{{display:none}}}}
 </style>""")
     add(f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>')
+    if legend:
+        add(f'<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<path d="M0,0V6" stroke="{c["frame"]}" stroke-width="1.2"/></pattern></defs>')
     add(f'<text class="serif" x="{mx}" y="30" font-size="16" fill="{c["ink"]}">{escape(history.login)} quadrangle'
         f'<tspan class="sans" font-size="12" fill="{c["muted"]}" dx="12">{escape(span_label)}</tspan></text>')
     add(f'<text class="sans" x="{mx + mw}" y="30" font-size="12" text-anchor="end" fill="{c["muted"]}">'
@@ -674,6 +686,14 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
         add(f'<clipPath id="m{n}"><rect x="{mx}" y="{my}" width="{mw}" height="{mh}"/></clipPath>')
         add(f'<g clip-path="url(#m{n})">')
         ticks = month_ticks(frame)
+        if legend and spells[n]:
+            x1 = frame.cell(spells[n][0])[0] - frame.col_w / 2
+            x2 = frame.cell(spells[n][1])[0] + frame.col_w / 2
+            if spells[n][0] == frame.first:
+                x1 = mx
+            if spells[n][1] in (frame.last, today):
+                x2 = mx + mw
+            add(f'<rect x="{x1:.1f}" y="{my}" width="{x2 - x1:.1f}" height="{mh}" fill="url(#hatch)"/>')
         crosses = "".join(f"M{x - 3:.1f},{my + mh / 2:.1f}h6M{x:.1f},{my + mh / 2 - 3:.1f}v6" for _, x in ticks)
         if crosses:
             add(f'<path d="{crosses}" stroke="{c["frame"]}"/>')
@@ -728,23 +748,22 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
         if frame.contains(today) and week_total:
             x, _ = frame.cell(today)
             taken.append(Box(x - 2.2 * max(frame.col_w, 10), frame.map_y, 3.2 * max(frame.col_w, 10), frame.map_h))
-    spells = []
-    for frame in frames:
-        spell = dry_spell(frame, history.days, today)
+    spell_labels = []
+    for frame, spell in zip(frames, spells):
         if spell:
             x1, x2 = frame.cell(spell[0])[0], frame.cell(spell[1])[0]
-            text = spell_text(*spell)
+            text = spell_text(*spell, unsurveyed=legend)
             w = len(text) * 7.4
             if x2 - x1 > w:
                 box = Box((x1 + x2) / 2 - w / 2, frame.map_y + frame.map_h / 2 - 7, w, 14)
                 taken.append(box)
-                spells.append((text, box))
+                spell_labels.append((text, box))
     labels = place_labels(frames, history.repos, taken)
     add('<g class="late">')
     if peak_frame:
         add(f'<path d="M{bx:.1f},{by - 4.5:.1f}l4.5,7.8h-9z" fill="{c["index"]}"/>')
         add(f'<text class="sans halo" x="{bx + 7:.1f}" y="{by + 3.5:.1f}" font-size="11.5" fill="{c["ink"]}">{busiest[1]}</text>')
-    for text, box in spells:
+    for text, box in spell_labels:
         add(f'<text class="serif halo" x="{box.x + box.w / 2:.1f}" y="{box.y + 11:.1f}" font-size="12" font-style="italic" '
             f'letter-spacing="1.6" text-anchor="middle" fill="{c["muted"]}">{text}</text>')
     for repo, box in labels:
@@ -762,6 +781,10 @@ def render(history: History, frames: list[Frame], today: dt.date, theme: str, sp
             f'<tspan fill="{c["index"]}">▲</tspan> Busiest day: {_plural(busiest[1], "contribution")} on {_date(busiest[0])}</text>')
     add(f'<text class="sans" x="{mx + mw}" y="{foot}" font-size="11.5" text-anchor="end" fill="{c["muted"]}">'
         f'Updated {_date(today)}</text>')
+    if legend:
+        add(f'<rect x="{mx}" y="{foot + 10}" width="16" height="11" fill="url(#hatch)" stroke="{c["frame"]}"/>')
+        add(f'<text class="sans" x="{mx + 24}" y="{foot + 20}" font-size="11.5" fill="{c["muted"]}">'
+            f'<tspan font-style="italic" fill="{c["ink"]}">Unsurveyed</tspan>: {escape(gap_note)}</text>')
     add("</svg>")
     return "\n".join(out) + "\n"
 
@@ -777,6 +800,7 @@ def main(argv=None) -> int:
     parser.add_argument("--today", type=dt.date.fromisoformat, help="defaults to today's UTC date")
     parser.add_argument("--from-json", type=Path, help="render a saved snapshot instead of calling GitHub")
     parser.add_argument("--save-json", type=Path, help="save the fetched public snapshot")
+    parser.add_argument("--gap-note", help="hatch quiet stretches as unsurveyed and explain them with this note")
     args = parser.parse_args(argv)
 
     today = args.today or dt.datetime.now(dt.timezone.utc).date()
@@ -803,7 +827,7 @@ def main(argv=None) -> int:
     for name, frames, label in views:
         for theme in THEMES:
             path = args.out / f"contour-{name}-{theme}.svg"
-            path.write_text(render(history, frames, today, theme, label), encoding="utf-8")
+            path.write_text(render(history, frames, today, theme, label, args.gap_note), encoding="utf-8")
             print(f"wrote {path}")
     return 0
 

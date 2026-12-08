@@ -205,6 +205,8 @@ class WeatherTests(unittest.TestCase):
         self.assertEqual(contour.spell_text(D(2025, 1, 1), D(2025, 12, 31)), "Dry all year")
         self.assertEqual(contour.spell_text(D(2026, 1, 1), D(2026, 9, 30)), "Dry spell, 9 months")
         self.assertEqual(contour.spell_text(D(2026, 1, 1), D(2026, 3, 1)), "Dry spell, 8 weeks")
+        self.assertEqual(contour.spell_text(D(2025, 1, 1), D(2025, 12, 31), unsurveyed=True), "Unsurveyed all year")
+        self.assertEqual(contour.spell_text(D(2026, 1, 1), D(2026, 9, 30), unsurveyed=True), "Unsurveyed, 9 months")
 
 
 class RenderTests(unittest.TestCase):
@@ -278,6 +280,28 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("Busiest", svg)
         self.assertIn("Dry spell", svg)
         self.assertIn("0 contributions on 0 days", root.find(f"{SVG}desc").text)
+
+    def test_gap_note_hatches_quiet_stretches_and_explains_them(self):
+        note = "my coding then lived on a CMU school account (since lost)"
+        frames = contour.atlas_view(D(2023, 1, 1), TODAY)
+        svg = contour.render(busy_history(), frames, TODAY, "light", "Since 2023", note)
+        root = ET.fromstring(svg)
+        self.assertIn("Unsurveyed all year", svg)
+        self.assertNotIn("Dry", svg)
+        self.assertIn(f"</tspan>: {note}</text>", svg)
+        self.assertIn(f"unsurveyed stretches: {note}.", root.find(f"{SVG}desc").text)
+        hatched = [r for r in root.iter(f"{SVG}rect") if r.get("fill") == "url(#hatch)"]
+        self.assertEqual(len(hatched), 4 + 1)
+        full_year = hatched[2]
+        self.assertEqual(float(full_year.get("x")), frames[2].map_x)
+        self.assertEqual(float(full_year.get("width")), frames[2].map_w)
+        plain = ET.fromstring(self.render(busy_history(), frames))
+        self.assertEqual(int(root.get("height")), int(plain.get("height")) + 20)
+
+    def test_without_a_gap_note_quiet_stretches_stay_dry_spells(self):
+        svg = self.render(busy_history())
+        self.assertIn("Dry spell", svg)
+        self.assertNotIn("hatch", svg)
 
     def test_output_is_deterministic_and_themed(self):
         h = busy_history()

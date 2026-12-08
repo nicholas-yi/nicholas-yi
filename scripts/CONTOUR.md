@@ -16,7 +16,10 @@ profile README. It's regenerated every day by
   the map, harder or softer with the last seven days: mist for none, drizzle for
   1–4, rain for 5–14 and storms for 15 or more. `( )` ripples splash where those
   seven days sit on the map.
-- **Dry spells:** stretches of eight weeks or more with no contributions.
+- **Dry spells:** stretches of eight weeks or more with no contributions. With
+  `--gap-note`, they're hatched and lettered "Unsurveyed" instead, and the note
+  appears in a legend. The profile uses this because my coding in those stretches
+  lived on a CMU school account that's since been lost.
 
 The day counts come from GitHub's contribution calendar, so they match the green
 squares on the profile, including private contributions when the profile shows
