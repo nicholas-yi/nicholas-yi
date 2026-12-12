@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="302" viewBox="0 0 900 302" role="img" aria-labelledby="title desc">
 <title id="title">nicholas-yi quadrangle: GitHub contributions as a topographic map</title>
-<desc id="desc">Topographic map of nicholas-yi's GitHub contribution calendar, with weeks running left to right and weekdays top to bottom. Higher ground means more contributions. 81 contributions on 18 days from 7 Dec 2025 to 11 Dec 2026. Busiest day: 13 Nov 2026 with 11. This week: rain, 9 contributions in the last 7 days. Hatched, unsurveyed stretches: my coding then lived on a CMU school account (since lost access).</desc>
+<desc id="desc">Topographic map of nicholas-yi's GitHub contribution calendar, with weeks running left to right and weekdays top to bottom. Higher ground means more contributions. 81 contributions on 18 days from 7 Dec 2025 to 12 Dec 2026. Busiest day: 13 Nov 2026 with 11. This week: rain, 9 contributions in the last 7 days. Hatched, unsurveyed stretches: my coding then lived on a CMU school account (since lost access).</desc>
 <style>
 .c{fill:none;stroke:#94785f;stroke-width:.6;stroke-linejoin:round;stroke-dasharray:1 1;animation:draw 1.3s cubic-bezier(.2,.7,.2,1) backwards}
 .c.i{stroke:#d2b18f;stroke-width:1.1}
@@ -199,7 +199,7 @@
 </g>
 <text class="sans" x="24" y="268" font-size="11.5" fill="#979b88">Bold contours at 1, 2, 4, 8 and 16 a day</text>
 <text class="sans" x="450.0" y="268" font-size="11.5" text-anchor="middle" fill="#979b88"><tspan fill="#d2b18f">▲</tspan> Busiest day: 11 contributions on 13 Nov 2026</text>
-<text class="sans" x="876" y="268" font-size="11.5" text-anchor="end" fill="#979b88">Updated 11 Dec 2026</text>
+<text class="sans" x="876" y="268" font-size="11.5" text-anchor="end" fill="#979b88">Updated 12 Dec 2026</text>
 <rect x="24" y="278" width="16" height="11" fill="url(#hatch)" stroke="#4a4840"/>
 <text class="sans" x="48" y="288" font-size="11.5" fill="#979b88"><tspan font-style="italic" fill="#c3c8b0">Unsurveyed</tspan>: my coding then lived on a CMU school account (since lost access)</text>
 </svg>
