@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="606" viewBox="0 0 900 606" role="img" aria-labelledby="title desc">
 <title id="title">nicholas-yi quadrangle: GitHub contributions as a topographic map</title>
-<desc id="desc">Topographic map of nicholas-yi's GitHub contribution calendar, one strip per year, with weeks running left to right and weekdays top to bottom. Higher ground means more contributions. 134 contributions on 39 days from 1 Jan 2023 to 13 Dec 2026. Busiest day: 13 Nov 2026 with 11. This week: drizzle, 4 contributions in the last 7 days. Hatched, unsurveyed stretches: my coding then lived on a CMU school account (since lost access).</desc>
+<desc id="desc">Topographic map of nicholas-yi's GitHub contribution calendar, one strip per year, with weeks running left to right and weekdays top to bottom. Higher ground means more contributions. 134 contributions on 39 days from 1 Jan 2023 to 14 Dec 2026. Busiest day: 13 Nov 2026 with 11. This week: drizzle, 3 contributions in the last 7 days. Hatched, unsurveyed stretches: my coding then lived on a CMU school account (since lost access).</desc>
 <style>
 .c{fill:none;stroke:#b39073;stroke-width:.6;stroke-linejoin:round;stroke-dasharray:1 1;animation:draw 1.3s cubic-bezier(.2,.7,.2,1) backwards}
 .c.i{stroke:#8a6248;stroke-width:1.1}
@@ -24,7 +24,7 @@
 <rect width="900" height="606" fill="#f8f7f2"/>
 <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0V6" stroke="#cfc9b8" stroke-width="1.2"/></pattern></defs>
 <text class="serif" x="24" y="30" font-size="16" fill="#56634f">nicholas-yi quadrangle<tspan class="sans" font-size="12" fill="#7d8576" dx="12">Since 2023</tspan></text>
-<text class="sans" x="876" y="30" font-size="12" text-anchor="end" fill="#7d8576"><tspan fill="#3d7bab">Drizzle this week</tspan> (4 contributions in 7 days)</text>
+<text class="sans" x="876" y="30" font-size="12" text-anchor="end" fill="#7d8576"><tspan fill="#3d7bab">Drizzle this week</tspan> (3 contributions in 7 days)</text>
 <text class="serif" x="24" y="55" font-size="12.5" fill="#56634f">2023</text>
 <clipPath id="m0"><rect x="24" y="62" width="852" height="98"/></clipPath>
 <g clip-path="url(#m0)">
@@ -265,8 +265,6 @@
 <text class="pl" x="810.4" y="475.6" style="animation-delay:3.55s">(</text><text class="pr" x="818.4" y="475.6" style="animation-delay:3.55s">)</text>
 <text class="pl" x="787.5" y="476.6" style="animation-delay:2.46s">(</text><text class="pr" x="795.5" y="476.6" style="animation-delay:2.46s">)</text>
 <text class="pl" x="805.6" y="464.7" style="animation-delay:3.87s">(</text><text class="pr" x="813.6" y="464.7" style="animation-delay:3.87s">)</text>
-<text class="pl" x="803.2" y="456.7" style="animation-delay:2.32s">(</text><text class="pr" x="811.2" y="456.7" style="animation-delay:2.32s">)</text>
-<text class="pl" x="792.1" y="456.8" style="animation-delay:4.10s">(</text><text class="pr" x="800.1" y="456.8" style="animation-delay:4.10s">)</text>
 </g>
 <rect x="24" y="434" width="852" height="98" fill="none" stroke="#cfc9b8"/>
 <path d="M24.0,434v4M24.0,532v-4M102.9,434v4M102.9,532v-4M166.0,434v4M166.0,532v-4M229.1,434v4M229.1,532v-4M292.2,434v4M292.2,532v-4M371.1,434v4M371.1,532v-4M434.2,434v4M434.2,532v-4M497.3,434v4M497.3,532v-4M576.2,434v4M576.2,532v-4M639.3,434v4M639.3,532v-4M718.2,434v4M718.2,532v-4M781.3,434v4M781.3,532v-4" stroke="#cfc9b8"/>
@@ -295,7 +293,7 @@
 </g>
 <text class="sans" x="24" y="572" font-size="11.5" fill="#7d8576">Bold contours at 1, 2, 4, 8 and 16 a day</text>
 <text class="sans" x="450.0" y="572" font-size="11.5" text-anchor="middle" fill="#7d8576"><tspan fill="#8a6248">▲</tspan> Busiest day: 11 contributions on 13 Nov 2026</text>
-<text class="sans" x="876" y="572" font-size="11.5" text-anchor="end" fill="#7d8576">Updated 13 Dec 2026</text>
+<text class="sans" x="876" y="572" font-size="11.5" text-anchor="end" fill="#7d8576">Updated 14 Dec 2026</text>
 <rect x="24" y="582" width="16" height="11" fill="url(#hatch)" stroke="#cfc9b8"/>
 <text class="sans" x="48" y="592" font-size="11.5" fill="#7d8576"><tspan font-style="italic" fill="#56634f">Unsurveyed</tspan>: my coding then lived on a CMU school account (since lost access)</text>
 </svg>
